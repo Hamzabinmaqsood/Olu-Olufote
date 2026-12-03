@@ -1,18 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en-GB" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Olu Olufote — Property Entrepreneur, Finance Leader, Author</title>
-<meta name="description" content="Olu Olufote is a London-based property entrepreneur, FCA-approved mortgage adviser, angel investor and author of The Wealth Pyramid, a nine-step framework for turning income into lasting wealth.">
+<title>Olu Olufote — Author of The Wealth Pyramid | Property Entrepreneur</title>
+<meta name="description" content="London property entrepreneur, FCA-approved mortgage adviser and author of The Wealth Pyramid, a nine-step framework for turning income into lasting wealth.">
+<meta name="author" content="Olu Olufote">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="theme-color" content="#f7f6f2">
-<meta property="og:title" content="Olu Olufote — Property Entrepreneur, Finance Leader, Author">
-<meta property="og:description" content="Two decades in banking and consulting. Founder of MortgageLadder. Author of The Wealth Pyramid.">
+<meta property="og:title" content="Olu Olufote — Author of The Wealth Pyramid">
+<meta property="og:locale" content="en_GB">
+<meta property="og:description" content="Two decades in banking and consulting. Founder of MortgageLadder and TrackMyRate. Author of The Wealth Pyramid.">
 <meta property="og:type" content="profile">
 <meta property="og:image" content="images/olu-hero.jpg">
 <meta property="og:site_name" content="Olu Olufote">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Olu Olufote — Property Entrepreneur, Finance Leader, Author">
+<meta name="twitter:title" content="Olu Olufote — Author of The Wealth Pyramid">
 <meta name="twitter:description" content="Two decades in banking and consulting. Founder of MortgageLadder. Author of The Wealth Pyramid.">
 <meta name="twitter:image" content="images/olu-hero.jpg">
 <meta name="twitter:creator" content="@OlufoteO">
@@ -23,27 +26,74 @@
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
-  "@type":"Person",
-  "name":"Olu Olufote",
-  "jobTitle":"Founder, author and investor",
-  "description":"London-based property entrepreneur, FCA-approved mortgage adviser, angel investor and author of The Wealth Pyramid.",
-  "address":{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"},
-  "worksFor":{"@type":"Organization","name":"MortgageLadder","url":"https://www.mortgageladder.com/"},
-  "alumniOf":{"@type":"CollegeOrUniversity","name":"Alliance Manchester Business School"},
-  "sameAs":["https://uk.linkedin.com/in/olu-olufote","https://x.com/OlufoteO","https://medium.com/@oluolufote"],
-  "knowsAbout":["Personal finance","Property development","Mortgages","Wealth building","Proptech"]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"Book",
-  "name":"The Wealth Pyramid: The Nine-Step Framework for Understanding Money, Retiring Smart, Building Wealth and Lasting Legacy",
-  "author":{"@type":"Person","name":"Olu Olufote"},
-  "datePublished":"2026-11-11",
-  "inLanguage":"en",
-  "publisher":{"@type":"Organization","name":"The Wealth Pyramid Publishing"},
-  "url":"https://www.amazon.co.uk/dp/B0HRCLFLKB"
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"#website",
+      "name":"Olu Olufote",
+      "inLanguage":"en-GB",
+      "publisher":{"@id":"#olu"}
+    },
+    {
+      "@type":"ProfilePage",
+      "@id":"#page",
+      "isPartOf":{"@id":"#website"},
+      "about":{"@id":"#olu"},
+      "inLanguage":"en-GB"
+    },
+    {
+      "@type":"Person",
+      "@id":"#olu",
+      "name":"Olu Olufote",
+      "alternateName":"Olumuyiwa Olufote",
+      "jobTitle":"Founder, author and investor",
+      "description":"London property entrepreneur, FCA-approved mortgage adviser, angel investor and author of The Wealth Pyramid.",
+      "image":"images/olu-hero.jpg",
+      "address":{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"},
+      "worksFor":{"@id":"#mortgageladder"},
+      "alumniOf":{"@type":"CollegeOrUniversity","name":"Alliance Manchester Business School"},
+      "knowsAbout":[
+        "Personal finance","Wealth building","Property development","Mortgages",
+        "Buy-to-let","Bridging finance","Development finance","Proptech",
+        "Financial freedom","Angel investing"
+      ],
+      "sameAs":[
+        "https://uk.linkedin.com/in/olu-olufote",
+        "https://x.com/OlufoteO",
+        "https://medium.com/@oluolufote",
+        "https://wealthpyramid.co.uk/",
+        "https://www.mortgageladder.com/"
+      ]
+    },
+    {
+      "@type":"Organization",
+      "@id":"#mortgageladder",
+      "name":"Mortgage Ladder Ltd",
+      "alternateName":["MortgageLadder","TrackMyRate"],
+      "url":"https://www.mortgageladder.com/",
+      "founder":{"@id":"#olu"},
+      "areaServed":"GB",
+      "address":{"@type":"PostalAddress","streetAddress":"124-128 City Road","addressLocality":"London","postalCode":"EC1V 2NX","addressCountry":"GB"},
+      "identifier":{"@type":"PropertyValue","name":"FCA firm reference number","value":"940453"}
+    },
+    {
+      "@type":"Book",
+      "@id":"#book",
+      "name":"The Wealth Pyramid",
+      "alternativeHeadline":"The Nine-Step Framework for Understanding Money, Retiring Smart, Building Wealth and Lasting Legacy",
+      "author":{"@id":"#olu"},
+      "datePublished":"2026-11-11",
+      "inLanguage":"en",
+      "publisher":{"@type":"Organization","name":"The Wealth Pyramid Publishing"},
+      "url":"https://wealthpyramid.co.uk/",
+      "about":["Personal finance","Wealth building","Financial planning","Retirement"],
+      "workExample":{
+        "@type":"Book","@id":"#book-kindle","bookFormat":"https://schema.org/EBook",
+        "inLanguage":"en",
+        "potentialAction":{"@type":"ReadAction","target":"https://www.amazon.co.uk/dp/B0HRCLFLKB"}
+      }
+    }
+  ]
 }
 </script>
 <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-latin-standard-normal.woff2" crossorigin>
@@ -106,7 +156,7 @@ h1,h2,h3,.ds{
 }
 i.q{font-style:italic;font-variation-settings:"SOFT" 0,"WONK" 1,"opsz" 48;font-weight:500;color:var(--ink-q)}
 a{color:inherit}
-img{max-width:100%;display:block}
+img{max-width:100%;display:block;height:auto}
 .wrap{width:min(1200px,100% - 2.8rem);margin-inline:auto}
 .skip{
   position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);
@@ -190,7 +240,11 @@ section{padding:clamp(3.4rem,6.5vw,6rem) 0;scroll-margin-top:74px}
 .sec-split .sec-head{margin-bottom:0}
 
 /* ---------------- venture cards ---------------- */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:1.1rem}
+.card{grid-column:span 2}
+.card-wide{grid-column:span 3}
+.card p a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.card p a:hover{color:var(--accent);border-bottom-color:var(--accent)}
 .card{
   background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:var(--card-shadow);
   padding:clamp(1.4rem,2.4vw,1.9rem);display:flex;flex-direction:column;gap:.7rem;
@@ -212,32 +266,38 @@ section{padding:clamp(3.4rem,6.5vw,6rem) 0;scroll-margin-top:74px}
 .tiers{display:grid;grid-template-rows:2fr 4fr 3fr;gap:6px;width:112px;flex:none}
 .tier{position:relative;display:flex;align-items:center;justify-content:flex-end;padding-right:.75rem;text-align:right;font-size:.76rem;line-height:1.3;color:var(--ink-soft)}
 .tier::after{content:"";position:absolute;right:0;top:4px;bottom:4px;width:1px;background:var(--line)}
-.pyr{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
-.lvl{
-  position:relative;margin-inline:auto;height:clamp(32px,4.4vw,46px);border:0;padding:0;cursor:pointer;color:#fff;
-  display:grid;place-items:center;font-family:"Fraunces",Georgia,serif;
-  font-variation-settings:"SOFT" 0,"WONK" 0,"opsz" 24;font-weight:700;font-size:clamp(1.18rem,1.45vw,1.38rem);
-  transition:filter .16s ease,transform .16s ease;opacity:0;
-}
-.lvl span{position:relative;top:2px}
-.lvl:hover{filter:brightness(1.12)}
-.lvl:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-.lvl[aria-pressed="true"]{filter:brightness(1.18)}
-.lvl[aria-pressed="true"]::before{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px var(--paper-2);clip-path:inherit}
+.pyr{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding-left:1.9rem}
+.lvl{position:relative;display:block;width:100%;height:clamp(34px,4.6vw,48px);
+  border:0;padding:0;background:none;cursor:pointer;opacity:0}
+.lvl-shape{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);
+  display:grid;place-items:center;transition:filter .16s ease}
+.lvl-shape svg{width:clamp(16px,2.1vw,22px);height:auto;stroke:#fff;fill:none;
+  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lvl-num{position:absolute;top:50%;transform:translate(-100%,-50%);
+  font-family:"Fraunces",Georgia,serif;font-weight:700;
+  font-size:clamp(.82rem,1.15vw,1rem);color:var(--ink-soft);
+  font-variant-numeric:tabular-nums;transition:color .16s ease}
+.lvl:hover .lvl-shape{filter:brightness(1.12)}
+.lvl:hover .lvl-num{color:var(--ink)}
+.lvl:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:2px}
+.lvl[aria-pressed="true"] .lvl-shape{filter:brightness(1.1)}
+.lvl[aria-pressed="true"] .lvl-num{color:var(--ink)}
+.lvl[aria-pressed="true"] .lvl-shape::after{content:"";position:absolute;inset:0;
+  box-shadow:inset 0 0 0 2px var(--paper-2);clip-path:inherit}
 .pyr.built .lvl{animation:rise .5s cubic-bezier(.22,.8,.3,1) forwards}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.levels button svg{width:17px;height:17px;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .pyr-cap{margin-top:.9rem;font-size:.82rem;color:var(--ink-soft)}
 
 .detail{border-top:1px solid var(--line);padding-top:1.3rem;min-height:132px}
 .detail-tier{font-size:.84rem;color:var(--accent);margin:0 0 .45rem;font-weight:600}
 .detail h3{font-size:1.5rem;margin-bottom:.5rem}
-.detail h3 .num{color:var(--ink-soft);font-weight:400;font-style:italic;margin-right:.45rem}
+.detail h3 .num{color:var(--ink-soft);font-weight:400;font-style:italic;margin-right:.1rem}
 .detail p{margin:0;color:var(--ink-soft);max-width:46ch;font-size:.98rem}
 .levels{list-style:none;margin:1.6rem 0 0;padding:0;border-top:1px solid var(--line)}
 .levels li{border-bottom:1px solid var(--line)}
 .levels button{
-  width:100%;display:grid;grid-template-columns:26px minmax(0,1fr);gap:.7rem;align-items:baseline;
+  width:100%;display:grid;grid-template-columns:20px 17px minmax(0,1fr);gap:.6rem;align-items:center;
   background:none;border:0;padding:.62rem 0;text-align:left;cursor:pointer;color:inherit;font:inherit;font-size:.95rem;
 }
 .levels button:hover b,.levels button[aria-pressed="true"] b{color:var(--accent)}
@@ -246,16 +306,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .levels button em{font-style:normal;color:var(--ink-soft)}
 
 /* ---------------- book ---------------- */
-.book{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(1.4rem,3vw,2.4rem);align-items:center;margin-top:clamp(2.4rem,4vw,3.4rem);padding-top:clamp(2rem,3vw,2.6rem);border-top:1px solid var(--line)}
-.cover{aspect-ratio:2/3;background-color:#0E2A23;background-image:linear-gradient(170deg,#15362D,#081F19 70%);color:#fff;padding:1.4rem;display:flex;flex-direction:column;border-radius:3px;position:relative;overflow:hidden;box-shadow:14px 18px 40px -26px var(--shadow)}
-html[data-theme="dark"] .cover{background-color:#13302A;background-image:linear-gradient(170deg,#1C3B32,#0A1F1A 70%)}
-.cover h3{font-size:1.45rem;color:#fff;position:relative;z-index:1;font-variation-settings:"SOFT" 0,"WONK" 1,"opsz" 48}
-.cover p{font-size:.76rem;line-height:1.45;color:rgba(255,255,255,.72);margin:.8rem 0 0;position:relative;z-index:1}
-.cover .by{margin-top:auto;font-size:.82rem;color:var(--accent-lift);font-weight:600;position:relative;z-index:1}
-.cover-mark{position:absolute;left:50%;transform:translateX(-50%);bottom:3.1rem;width:74%;opacity:.26}
-.cover-mark i{display:block;height:5px;background:var(--accent-lift);margin:0 auto 4px;border-radius:1px}
-.book-copy h3{font-size:clamp(1.4rem,2.4vw,1.9rem);margin-bottom:.8rem}
-.book-copy p{color:var(--ink-soft);margin:0 0 1.3rem;max-width:52ch;font-size:.99rem}
+.book{
+  display:grid;grid-template-columns:minmax(0,236px) minmax(0,1fr);
+  gap:clamp(1.6rem,4vw,3rem);align-items:center;
+  margin-top:clamp(2.4rem,4vw,3.4rem);
+  background:var(--card);border:1px solid var(--line);border-radius:4px;
+  padding:clamp(1.4rem,3vw,2.2rem);box-shadow:var(--card-shadow);
+}
+.book-shot{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px;box-shadow:0 18px 40px -28px var(--shadow)}
+.book-meta{margin:0 0 .5rem;font-size:.86rem;color:var(--accent);font-weight:600}
+.book-lead{font-size:clamp(1rem,.4vw + .95rem,1.1rem)}
+.book-tools{list-style:none;margin:0 0 1.6rem;padding:0;display:grid;gap:.55rem}
+.book-tools li{display:grid;grid-template-columns:15px minmax(0,1fr);gap:.6rem;align-items:baseline;font-size:.95rem;color:var(--ink-soft)}
+.book-tools li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);transform:translateY(.4rem)}
+.book-copy h3{font-size:clamp(1.5rem,2.6vw,2.1rem);margin-bottom:.7rem}
+.book-copy p{color:var(--ink-soft);margin:0 0 1.2rem;max-width:54ch;font-size:.99rem}
 
 /* ---------------- quiz ---------------- */
 .q-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4rem);align-items:start}
@@ -294,6 +359,12 @@ html[data-theme="dark"] .cover{background-color:#13302A;background-image:linear-
   border-radius:4px;padding:clamp(1.4rem,3vw,2rem);margin-bottom:clamp(2rem,4vw,2.8rem);
   box-shadow:var(--card-shadow);
 }
+.sub{text-decoration:none;transition:border-color .2s ease}
+.sub:hover{border-color:var(--accent)}
+.sub-tag{display:block;font-size:.84rem;color:var(--accent);font-weight:600;margin-bottom:.35rem}
+.sub-go{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;font-size:.95rem;color:var(--ink);white-space:nowrap}
+.sub:hover .sub-go{color:var(--accent)}
+.sub-go svg{width:15px;height:15px}
 .sub h3{font-size:clamp(1.25rem,2.2vw,1.6rem);margin-bottom:.45rem}
 .sub p{margin:0;color:var(--ink-soft);font-size:.97rem;max-width:62ch}
 .sub .btn{flex:none}
@@ -315,6 +386,28 @@ html[data-theme="dark"] .cover{background-color:#13302A;background-image:linear-
   padding-bottom:.2rem;transition:color .2s ease,border-color .2s ease;word-break:break-word;
 }
 .big-link:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.form{display:grid;gap:1.1rem}
+.field{display:grid;gap:.4rem}
+.field label{font-size:.9rem;font-weight:600}
+.field input,.field select,.field textarea{
+  font:inherit;font-size:.97rem;color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:3px;padding:.68rem .8rem;width:100%;
+  transition:border-color .16s ease,box-shadow .16s ease;
+}
+.field textarea{resize:vertical;min-height:120px}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--sel);
+}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--clay)}
+.err{font-size:.84rem;color:var(--clay);min-height:0}
+.err:empty{display:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form .btn{justify-self:start;cursor:pointer}
+.form .btn[disabled]{opacity:.6;cursor:default}
+.form-note{margin:0;font-size:.92rem;color:var(--ink-soft)}
+.form-note.ok{color:var(--deep);font-weight:600}
+html[data-theme="dark"] .form-note.ok{color:var(--accent-lift)}
+.form-note.bad{color:var(--clay)}
 .copy-row{display:flex;align-items:center;gap:.8rem;margin-top:1.4rem}
 .copy-btn{background:none;border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;font:inherit;font-size:.87rem;color:var(--ink-soft);cursor:pointer}
 .copy-btn:hover{border-color:var(--accent);color:var(--accent)}
@@ -323,7 +416,7 @@ html[data-theme="dark"] .cover{background-color:#13302A;background-image:linear-
 .reasons{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
 .reasons li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:.6rem;font-size:.97rem;align-items:baseline;color:var(--ink-soft)}
 .reasons li::before{content:"";width:6px;height:6px;background:var(--accent);border-radius:50%;transform:translateY(.42rem)}
-.sign{display:flex;align-items:center;gap:1rem;margin-top:2.2rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+.sign{display:flex;align-items:center;gap:1rem;margin-top:2rem;padding-top:1.6rem;border-top:1px solid var(--line)}
 .sign img{width:60px;height:60px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
 .sign b{display:block;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.05rem}
 .sign span{font-size:.87rem;color:var(--ink-soft)}
@@ -365,13 +458,14 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding:clamp(
   .hero-grid{gap:2rem}
   .hero-figure{max-width:320px}
   .cards{grid-template-columns:1fr}
+  .card,.card-wide{grid-column:span 1}
   .card{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:.5rem 1rem}
   .card-ix{order:1;width:2ch}
   .card h3{order:2;flex:1 1 auto;justify-content:flex-start;gap:.5rem}
   .card-cat{order:3;flex-basis:100%;margin-left:3ch}
   .card p{order:4;flex-basis:100%;margin-left:3ch}
   .card-years{order:5;flex-basis:100%;margin-left:3ch}
-  .book{grid-template-columns:168px minmax(0,1fr)}
+  .book{grid-template-columns:minmax(0,200px) minmax(0,1fr)}
 }
 @media (max-width:760px){
   .hero-grid{grid-template-columns:1fr;gap:2.1rem}
@@ -384,7 +478,7 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding:clamp(
   .tiers{display:none}
   section{padding:clamp(2.8rem,8vw,3.6rem) 0}
   .book{grid-template-columns:1fr;gap:1.6rem}
-  .cover{max-width:180px}
+  .book-shot{max-width:260px}
   .track li{grid-template-columns:1fr;gap:.15rem;padding:.85rem 0}
   .press a{grid-template-columns:1fr}
   .press svg{display:none}
@@ -483,7 +577,7 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding:clamp(
         </div>
       </div>
       <figure class="hero-figure" style="margin:0">
-        <img src="images/olu-hero.jpg" alt="Olu Olufote" width="640" height="800" fetchpriority="high" decoding="async">
+        <img src="images/olu-hero.jpg" alt="Olu Olufote, London property entrepreneur and author of The Wealth Pyramid" width="640" height="800" fetchpriority="high" decoding="async">
         <figcaption class="hero-meta"><span class="ix">OO / 01</span><span>Based in London</span></figcaption>
       </figure>
     </div>
@@ -516,13 +610,13 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding:clamp(
         <p>An FCA-regulated brokerage for first-time buyers, movers, landlords and developers, covering residential, buy-to-let, bridging and development finance.</p>
         <span class="card-years">Founder and chief executive, 2021&ndash;</span>
       </a>
-      <div class="card">
+      <a class="card" href="https://www.trackmyrate.co.uk/" target="_blank" rel="noopener">
         <span class="card-ix">02</span>
-        <span class="card-cat">Development and private investment</span>
-        <h3>Property and capital</h3>
-        <p>Developing and holding UK property, backing early-stage founders, and taking non-executive seats where a finance leader who has also carried a balance sheet is useful.</p>
-        <span class="card-years">Ongoing</span>
-      </div>
+        <span class="card-cat">Mortgage rate monitoring</span>
+        <h3>TrackMyRate <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></h3>
+        <p>A free service that watches the market against the day your fixed deal ends, and tells you when it is worth moving. No documents, no credit check.</p>
+        <span class="card-years">A trading name of Mortgage Ladder</span>
+      </a>
       <a class="card" href="https://www.amazon.co.uk/dp/B0HRCLFLKB" target="_blank" rel="noopener">
         <span class="card-ix">03</span>
         <span class="card-cat">Book, newsletter and tools</span>
@@ -530,6 +624,24 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding:clamp(
         <p>A nine-step framework for turning income into wealth, written for people who have read the advice and still cannot work out what to do first.</p>
         <span class="card-years">Author, 2026&ndash;</span>
       </a>
+      <div class="card card-wide">
+        <span class="card-ix">04</span>
+        <span class="card-cat">Boards and advisory</span>
+        <h3>Nursery schools</h3>
+        <p>Non-executive director across a group of independent nursery schools:
+          <a href="https://sidcupdaynursery.com/" target="_blank" rel="noopener">Sidcup Day Nursery</a>,
+          <a href="https://www.familytreenursery.co.uk/" target="_blank" rel="noopener">Family Tree Nursery</a>,
+          <a href="https://moniquemontessori.co.uk/" target="_blank" rel="noopener">Monique Montessori</a> and
+          <a href="https://plaxtolnurseryschool.co.uk/" target="_blank" rel="noopener">Plaxtol Nursery School</a>.</p>
+        <span class="card-years">Ongoing</span>
+      </div>
+      <div class="card card-wide">
+        <span class="card-ix">05</span>
+        <span class="card-cat">Development and private investment</span>
+        <h3>Property and capital</h3>
+        <p>Developing and holding UK property, and backing early-stage founders in property, fintech and education.</p>
+        <span class="card-years">Ongoing</span>
+      </div>
     </div>
     <p class="cards-note">Mortgage Ladder Ltd is authorised and regulated by the Financial Conduct Authority, firm reference 940453.</p>
   </div>
@@ -539,14 +651,15 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding:clamp(
   <div class="wrap">
     <div class="sec-split">
       <div class="sec-head">
-        <p class="eyebrow"><b>02</b> / The framework</p>
+        <p class="eyebrow"><b>02</b> / The Wealth Pyramid framework</p>
         <h2>Nine levels. <i class="q">Built in order.</i></h2>
       </div>
       <p class="sec-note">Most money books start with money. This one starts with purpose, then works up. Select a level to see what it asks of you.</p>
     </div>
 
+    <noscript><p class="nojs">The pyramid is interactive with JavaScript on. All nine levels are listed in full either way.</p></noscript>
+
     <div class="pyr-grid">
-      <noscript><p class="nojs">The pyramid is interactive with JavaScript on. All nine levels are listed in full either way.</p></noscript>
       <div class="pyr-stage">
         <div class="tiers" aria-hidden="true">
           <div class="tier">Beyond wealth<br>Levels 8&ndash;9</div>
@@ -562,36 +675,38 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding:clamp(
       <div>
         <div class="detail" id="detail" aria-live="polite">
           <p class="detail-tier" id="dTier">The person building it</p>
-          <h3><span class="num" id="dNum">Level 1</span><span id="dName">Purpose</span></h3>
-          <p id="dCopy">Before any number, a reason. This level defines what your money is actually for and turns it into a Financial Purpose Number you can aim at.</p>
+          <h3><span class="num" id="dNum">Level 1</span> <span id="dName">Purpose</span></h3>
+          <p id="dCopy">Understanding why you want to build wealth so it serves a clear goal.</p>
         </div>
         <ul class="levels" id="levelList">
-        <li><button type="button" aria-pressed="false" data-n="1" data-tier="The person building it" data-copy="Before any number, a reason. This level defines what your money is actually for and turns it into a Financial Purpose Number you can aim at."><i>1</i><span><b>Purpose</b> &mdash; <em>Define what the money is for, as a number you can aim at.</em></span></button></li>
-        <li><button type="button" aria-pressed="false" data-n="2" data-tier="The person building it" data-copy="Six dimensions that decide whether you can hold on to what you build. Most financial plans fail here, not in the spreadsheet."><i>2</i><span><b>Mindset</b> &mdash; <em>Six dimensions that decide whether you keep what you build.</em></span></button></li>
-        <li><button type="button" aria-pressed="false" data-n="3" data-tier="The person building it" data-copy="Creating value is the easy part. This level is about communicating it and then capturing it, because plenty of people are paid a fraction of what they generate."><i>3</i><span><b>Value</b> &mdash; <em>Create value, communicate it, then actually capture it.</em></span></button></li>
-        <li><button type="button" aria-pressed="false" data-n="4" data-tier="The mechanics of wealth" data-copy="The shift from income you work for to income you own. Until something arrives without your labour, everything above this level stays theoretical."><i>4</i><span><b>Cashflow</b> &mdash; <em>Move from income you work for to income you own.</em></span></button></li>
-        <li><button type="button" aria-pressed="false" data-n="5" data-tier="The mechanics of wealth" data-copy="Deliberate decisions about debt and saving, in that order. Which debt to clear, which to keep, and what a buffer is genuinely for."><i>5</i><span><b>Savings</b> &mdash; <em>Deliberate decisions about debt, buffers and order.</em></span></button></li>
-        <li><button type="button" aria-pressed="false" data-n="6" data-tier="The mechanics of wealth" data-copy="A decision framework, not a tip list. The INVEST test gives you a repeatable way to say no, which matters more than finding things to say yes to."><i>6</i><span><b>Investments</b> &mdash; <em>A repeatable test, so you can say no quickly.</em></span></button></li>
-        <li><button type="button" aria-pressed="false" data-n="7" data-tier="The mechanics of wealth" data-copy="Turning investments into assets that hold their value, and then protecting them. Structure, insurance and ownership, before returns."><i>7</i><span><b>Assets</b> &mdash; <em>Turn investments into assets, then protect them.</em></span></button></li>
-        <li><button type="button" aria-pressed="false" data-n="8" data-tier="Beyond wealth" data-copy="Living the life you designed rather than the one your income allowed, and knowing the signals that tell you whether you are still on track."><i>8</i><span><b>Financial Freedom</b> &mdash; <em>Live the life you designed, and know you are on track.</em></span></button></li>
-        <li><button type="button" aria-pressed="false" data-n="9" data-tier="Beyond wealth" data-copy="Wealth that outlasts you, through three forms of legacy. What you pass on, who you pass it to, and whether they are ready for it."><i>9</i><span><b>Impact and Legacy</b> &mdash; <em>What outlasts you, and whether they are ready for it.</em></span></button></li>
-      </ul>
+          <li><button type="button" aria-pressed="false" data-n="1" data-icon="target" data-tier="The person building it" data-copy="Understanding why you want to build wealth so it serves a clear goal."><i>1</i><span class="li-icon"></span><span><b>Purpose</b> &mdash; <em>Why you are building wealth at all.</em></span></button></li>
+          <li><button type="button" aria-pressed="false" data-n="2" data-icon="mind" data-tier="The person building it" data-copy="Forming the habits and beliefs about money that support better decisions over time."><i>2</i><span class="li-icon"></span><span><b>Mindset</b> &mdash; <em>The habits and beliefs behind better decisions.</em></span></button></li>
+          <li><button type="button" aria-pressed="false" data-n="3" data-icon="gem" data-tier="The person building it" data-copy="Earning money as a reward for creating value for others and capturing that value."><i>3</i><span class="li-icon"></span><span><b>Value</b> &mdash; <em>Creating value for others, and capturing it.</em></span></button></li>
+          <li><button type="button" aria-pressed="false" data-n="4" data-icon="flow" data-tier="The mechanics of wealth" data-copy="Focusing on what you keep, how much your income depends on your time, and shifting to ownership-based income."><i>4</i><span class="li-icon"></span><span><b>Cashflow</b> &mdash; <em>What you keep, and how much depends on your time.</em></span></button></li>
+          <li><button type="button" aria-pressed="false" data-n="5" data-icon="piggy" data-tier="The mechanics of wealth" data-copy="Giving every unit of money a purpose, balancing buffers, future opportunities, and debt."><i>5</i><span class="li-icon"></span><span><b>Savings</b> &mdash; <em>Giving every pound a purpose.</em></span></button></li>
+          <li><button type="button" aria-pressed="false" data-n="6" data-icon="chart" data-tier="The mechanics of wealth" data-copy="Putting surplus capital to work by weighing risk, return, time horizon, and suitability."><i>6</i><span class="li-icon"></span><span><b>Investments</b> &mdash; <em>Putting surplus capital to work.</em></span></button></li>
+          <li><button type="button" aria-pressed="false" data-n="7" data-icon="shield" data-tier="The mechanics of wealth" data-copy="Building wealth through owned assets that produce income or grow in value, and protecting them."><i>7</i><span class="li-icon"></span><span><b>Assets</b> &mdash; <em>Owning what produces income, and protecting it.</em></span></button></li>
+          <li><button type="button" aria-pressed="false" data-n="8" data-icon="bird" data-tier="Beyond wealth" data-copy="Having enough resources to live as you choose without depending on work."><i>8</i><span class="li-icon"></span><span><b>Financial Freedom</b> &mdash; <em>Living as you choose, without depending on work.</em></span></button></li>
+          <li><button type="button" aria-pressed="false" data-n="9" data-icon="tree" data-tier="Beyond wealth" data-copy="Your lasting effect on others through family, philanthropy, mentoring, or enterprise."><i>9</i><span class="li-icon"></span><span><b>Impact and Legacy</b> &mdash; <em>What you leave, and who it reaches.</em></span></button></li>
+        </ul>
       </div>
     </div>
 
     <div class="book">
-      <div class="cover">
-        <h3>The Wealth Pyramid</h3>
-        <p>The nine-step framework for understanding money, retiring smart, building wealth and lasting legacy</p>
-        <span class="by">Olu Olufote</span>
-        <div class="cover-mark" aria-hidden="true"><i style="width:24%"></i><i style="width:33%"></i><i style="width:43%"></i><i style="width:52%"></i><i style="width:62%"></i><i style="width:71%"></i><i style="width:81%"></i><i style="width:90%"></i><i style="width:100%"></i></div>
-      </div>
+      <img class="book-shot" src="images/olu-book.jpg" alt="Olu Olufote holding a copy of his book The Wealth Pyramid" width="780" height="1040" loading="lazy" decoding="async">
       <div class="book-copy">
-        <h3>The book</h3>
-        <p>The full framework, with the tools for each level: the Financial Purpose Number, the PROSPER scorecard, the INVEST decision test and the value capture audit. Published November 2026.</p>
-        <div class="cta-row" style="margin-top:0">
+        <p class="book-meta">Published November 2026</p>
+        <h3>The Wealth Pyramid</h3>
+        <p class="book-lead">The nine-step framework in full, with the reasoning behind each level and the tools that go with it.</p>
+        <ul class="book-tools">
+          <li>The Financial Purpose Number, so the target is a figure rather than a feeling</li>
+          <li>The PROSPER scorecard for the habits underneath the decisions</li>
+          <li>The INVEST decision test, a repeatable way to say no</li>
+          <li>The value capture audit, for people paid less than they generate</li>
+        </ul>
+        <div class="cta-row">
           <a class="btn" href="https://www.amazon.co.uk/dp/B0HRCLFLKB" target="_blank" rel="noopener">Buy on Amazon</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/olu-olufote/" target="_blank" rel="noopener">Read the newsletter</a>
+          <a class="btn btn-ghost" href="https://wealthpyramid.co.uk/" target="_blank" rel="noopener">wealthpyramid.co.uk</a>
         </div>
       </div>
     </div>
@@ -619,7 +734,7 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding:clamp(
           <button class="q-back" id="qBack" type="button" hidden>Back a question</button>
         </div>
         <div class="q-result" id="qResult" aria-live="polite" tabindex="-1" style="outline:none">
-          <div class="q-top"><b id="rNum"></b><h3 id="rName"></h3></div>
+          <div class="q-top"><b id="rNum">1</b><h3 id="rName">Purpose</h3></div>
           <p id="rCopy"></p>
           <div class="cta-row">
             <a class="btn" href="#framework">See what this level covers</a>
@@ -640,7 +755,7 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding:clamp(
     </div>
 
     <div class="persp-grid">
-      <img src="images/olu-portrait.jpg" alt="Olu Olufote" width="800" height="800" loading="lazy" decoding="async">
+      <img src="images/olu-portrait.jpg" alt="Olu Olufote, founder of MortgageLadder" width="800" height="800" loading="lazy" decoding="async">
       <div class="persp-body">
         <p class="pull">Financial freedom is accessible to everyone with a plan.</p>
         <p>I spent about two decades in banking, management consulting and financial services before building businesses of my own in property development, mortgage advisory and education, some grown organically and some through acquisition.</p>
@@ -667,16 +782,19 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding:clamp(
         <p class="eyebrow"><b>05</b> / Writing</p>
         <h2>The argument, <i class="q">in public.</i></h2>
       </div>
-      <p class="sec-note">Longer pieces, press commentary and a weekly letter.</p>
+      <p class="sec-note">The series, plus press commentary and longer pieces.</p>
     </div>
 
-    <div class="sub">
+    <a class="sub" href="https://www.linkedin.com/newsletters/the-wealth-pyramid-7498097234883039232/" target="_blank" rel="noopener">
       <div>
-        <h3>The Wealth Pyramid, weekly</h3>
-        <p>One level of the framework at a time, with the thinking behind it and notes on where UK housing and mortgage markets are heading. Free, and you can stop whenever you like.</p>
+        <span class="sub-tag">Newsletter series</span>
+        <h3>The Wealth Pyramid on LinkedIn</h3>
+        <p>A twelve-part series working through the framework one level at a time. Now complete, and free to read from the beginning.</p>
       </div>
-      <a class="btn" href="https://www.linkedin.com/in/olu-olufote/" target="_blank" rel="noopener">Subscribe on LinkedIn</a>
-    </div>
+      <span class="sub-go">Read the series
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </span>
+    </a>
 
     <div class="press">
       <a href="https://www.forbes.com/sites/angelicakrystledonati/2019/05/23/pilabs-seventh-proptech-startup-cohort-pitches-for-funding-during-demo-day/" target="_blank" rel="noopener">
@@ -691,7 +809,7 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding:clamp(
         <div><div class="pt">Thriving in a high interest rate environment</div><div class="pm">MortgageLadder</div></div>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
       </a>
-      <a href="https://medium.com/@oluolufote" target="_blank" rel="noopener">
+      <a href="https://medium.com/@oluolufote" target="_blank" rel="me noopener">
         <div><div class="pt">Essays on Generation Rent and homeownership</div><div class="pm">Medium</div></div>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
       </a>
@@ -707,23 +825,50 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding:clamp(
     </div>
     <div class="contact-grid">
       <div>
-        <a class="big-link" href="mailto:olu@mortgageladder.com">olu@mortgageladder.com</a>
-        <div class="copy-row">
-          <button class="copy-btn" id="copyBtn" type="button">Copy address</button>
-          <span class="copied" id="copied">Copied</span>
-        </div>
+        <ul class="reasons">
+          <li>A mortgage, remortgage or development finance question</li>
+          <li>Speaking on wealth building, proptech or the UK housing market</li>
+          <li>Board, advisory or non-executive work</li>
+          <li>Early-stage investment in property, fintech or education</li>
+          <li>Press, podcasts and interviews about the book</li>
+        </ul>
         <div class="sign">
           <img src="images/olu-avatar.jpg" alt="" width="440" height="440" loading="lazy" decoding="async">
           <div><b>Olu Olufote</b><span>Founder, author and investor. London.</span></div>
         </div>
       </div>
-      <ul class="reasons">
-        <li>A mortgage, remortgage or development finance question</li>
-        <li>Speaking on wealth building, proptech or the UK housing market</li>
-        <li>Board, advisory or non-executive work</li>
-        <li>Early-stage investment in property, fintech or education</li>
-        <li>Press, podcasts and interviews about the book</li>
-      </ul>
+
+      <form class="form" id="contactForm" novalidate>
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+          <span class="err" data-for="f-name"></span>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+          <span class="err" data-for="f-email"></span>
+        </div>
+        <div class="field">
+          <label for="f-topic">What is it about?</label>
+          <select id="f-topic" name="topic">
+            <option>Mortgage or finance enquiry</option>
+            <option>Speaking</option>
+            <option>Board, advisory or non-executive</option>
+            <option>Investment</option>
+            <option>Press or podcast</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-msg">Message</label>
+          <textarea id="f-msg" name="message" rows="5" required></textarea>
+          <span class="err" data-for="f-msg"></span>
+        </div>
+        <p class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+        <button class="btn" type="submit" id="fSubmit">Send message</button>
+        <p class="form-note" id="formNote" role="status"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -752,9 +897,9 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding:clamp(
       <div class="foot-col">
         <h4>Connect</h4>
         <ul>
-          <li><a href="https://uk.linkedin.com/in/olu-olufote" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://x.com/OlufoteO" target="_blank" rel="noopener">X</a></li>
-          <li><a href="https://medium.com/@oluolufote" target="_blank" rel="noopener">Medium</a></li>
+          <li><a href="https://uk.linkedin.com/in/olu-olufote" target="_blank" rel="me noopener">LinkedIn</a></li>
+          <li><a href="https://x.com/OlufoteO" target="_blank" rel="me noopener">X</a></li>
+          <li><a href="https://medium.com/@oluolufote" target="_blank" rel="me noopener">Medium</a></li>
           <li><a href="https://www.amazon.co.uk/dp/B0HRCLFLKB" target="_blank" rel="noopener">The book on Amazon</a></li>
         </ul>
       </div>
@@ -774,7 +919,7 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding:clamp(
   var rows = Array.prototype.slice.call(document.querySelectorAll("#levelList button"));
   var LEVELS = rows.map(function(b){
     return { n:Number(b.dataset.n), name:b.querySelector("b").textContent,
-             tier:b.dataset.tier, copy:b.dataset.copy };
+             tier:b.dataset.tier, copy:b.dataset.copy, icon:b.dataset.icon };
   });
 
   /* ---------- theme ---------- */
@@ -791,51 +936,54 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding:clamp(
   else if(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) setTheme("dark");
   tBtn.addEventListener("click",function(){
     setTheme(root.getAttribute("data-theme")==="dark"?"light":"dark");
-    if(window.paintPyramid) window.paintPyramid();
   });
 
   /* ---------- pyramid ---------- */
-  var pyr=document.getElementById("pyr"), BASE=24, STEP=9.5, buttons=[];
-  // the base of the ramp has to lift in dark mode or the lower levels vanish into the page
-  var RAMP={light:{a:[21,54,45],   b:[192,143,62]},
-            dark: {a:[42,99,83],   b:[224,185,120]}};
-  function mix(a,b,t){ return "rgb("+a.map(function(v,i){return Math.round(v+(b[i]-v)*t);}).join(",")+")"; }
-  window.paintPyramid=paintPyramid;
-  function lum(c){
-    var v=c.map(function(x){ x/=255; return x<=0.03928 ? x/12.92 : Math.pow((x+0.055)/1.055,2.4); });
-    return 0.2126*v[0]+0.7152*v[1]+0.0722*v[2];
-  }
-  function paintPyramid(){
-    var r=RAMP[root.getAttribute("data-theme")==="dark"?"dark":"light"];
-    buttons.forEach(function(btn){
-      var t=(Number(btn.dataset.n)-1)/8,
-          c=r.a.map(function(v,i){ return Math.round(v+(r.b[i]-v)*t); });
-      btn.style.background="rgb("+c.join(",")+")";
-      // mid-ramp tones suit neither white nor ink outright, so take the better of the two
-      var L=lum(c), DARK=lum([27,20,7]);
-      var onWhite=(1.05)/(L+0.05), onDark=(L+0.05)/(DARK+0.05);
-      btn.style.color = onDark > onWhite ? "#1B1407" : "#FFFFFF";
-    });
+  // brand colours and icons taken from the printed cover of The Wealth Pyramid
+  var BRAND = {1:"#0B4FAE",2:"#0A5CBE",3:"#0A6AC8",4:"#0A79CB",5:"#0B8AC9",
+               6:"#0C9BCD",7:"#0EABD1",8:"#EE8F36",9:"#F0A557"};
+  var ICONS = {
+    target:'<circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/><path d="M12 12 20.4 3.6M16.4 3.6h4v4"/>',
+    mind:'<path d="M14.8 20.9v-2.6h2a2 2 0 0 0 2-2v-2.2h1.8l-2.1-3.5A7.5 7.5 0 1 0 8.4 18.1v2.8z"/><path d="M10.1 11.8a2.3 2.3 0 1 1 3.4 2"/>',
+    gem:'<path d="M12 21.2 3.4 9.4 6.6 3.6h10.8l3.2 5.8z"/><path d="M3.4 9.4h17.2M8.6 3.6 6.4 9.4 12 21.2l5.6-11.8-2.2-5.8"/>',
+    flow:'<path d="M19.4 9A8.2 8.2 0 0 0 4.8 9.8"/><path d="M4.6 15a8.2 8.2 0 0 0 14.6.8"/><path d="M4.6 5.4v4.4H9M19.4 18.6v-4.4H15"/><path d="M13.6 10.1a2 2 0 0 0-3.4 1.4v3.1c0 .7-.3 1.1-.9 1.4h4.9M9.7 12.9h3.1"/>',
+    piggy:'<path d="M20.4 12.3c0-1-.5-1.9-1.2-2.6l.7-2.6-2.5 1.1a8.4 8.4 0 0 0-3.2-.6h-2.9A5.8 5.8 0 0 0 5.7 11H4.3a1 1 0 0 0-1 1v1.9a1 1 0 0 0 1 1h1.1a5.8 5.8 0 0 0 1.7 2.2v1.8h2.4v-1.3h4.2v1.3h2.4v-1.8a5.8 5.8 0 0 0 2.1-2.9h.7a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M10.2 8.6h2.9"/><circle cx="16.5" cy="12.2" r=".6"/>',
+    chart:'<path d="M3.6 20.4h16.8"/><path d="M5.8 17.6v-5.4h3.1v5.4zM10.9 17.6V8.8H14v8.8zM16 17.6V5.4h3.1v12.2z"/>',
+    shield:'<path d="M12 2.9 20 5.9v6.2c0 4.6-3.3 7.9-8 9-4.7-1.1-8-4.4-8-9V5.9z"/><path d="M8.9 12.2l2.2 2.2 4.1-4.3"/>',
+    bird:'<path d="M21.2 7.4c-1.9.1-3.4.8-4.6 2.1l-.9 1a5.2 5.2 0 0 1-3.8 1.7H8.4a5.2 5.2 0 0 0-5 3.6 6.4 6.4 0 0 0 6 3.9c4.6 0 8.5-3.3 9.7-7.8z"/><path d="M12 12.2 9.4 6.4l4.2 2.7"/>',
+    tree:'<path d="M12 21.4v-5.4M12 18.6 9.1 15.7M12 16.6l2.9-2.7"/><path d="M8.4 16a4.6 4.6 0 0 1-1.6-8.8 5.3 5.3 0 0 1 10.4 0A4.6 4.6 0 0 1 15.6 16z"/>'
+  };
+  function svg(key){
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[key]+'</svg>';
   }
 
-  LEVELS.slice().reverse().forEach(function(lvl,i){
-    var bw=BASE+i*STEP, inset=(STEP/2)/bw*100;
+  var pyr=document.getElementById("pyr"), list=document.getElementById("levelList");
+  var BASE=24, STEP=9.5, buttons=[];
+
+  LEVELS.slice().reverse().forEach(function(lvl,i){        // i = 0 at the apex
+    var bw = BASE + i*STEP;                                // width at the band's base
+    var mw = bw - STEP/2;                                  // width at its mid-height
+    var inset = (STEP/2)/bw*100;
     var b=document.createElement("button");
     b.type="button"; b.className="lvl";
-    b.style.width=bw+"%";
-    b.style.clipPath="polygon("+inset.toFixed(2)+"% 0, "+(100-inset).toFixed(2)+"% 0, 100% 100%, 0 100%)";
-    b.style.animationDelay=(i*55)+"ms";
     b.setAttribute("aria-pressed","false");
     b.setAttribute("aria-label","Level "+lvl.n+", "+lvl.name);
     b.title="Level "+lvl.n+": "+lvl.name;
     b.dataset.n=String(lvl.n);
-    b.innerHTML="<span>"+lvl.n+"</span>";
+    b.style.animationDelay=(i*55)+"ms";
+    b.innerHTML =
+      '<span class="lvl-num" style="left:calc('+((100-mw)/2).toFixed(2)+'% - .6rem)">'+lvl.n+'</span>'+
+      '<span class="lvl-shape" style="width:'+bw+'%;background:'+BRAND[lvl.n]+
+        ';clip-path:polygon('+inset.toFixed(2)+'% 0,'+(100-inset).toFixed(2)+'% 0,100% 100%,0 100%)">'+
+        svg(lvl.icon)+'</span>';
     pyr.appendChild(b); buttons.push(b);
   });
-  paintPyramid();
   requestAnimationFrame(function(){ pyr.classList.add("built"); });
 
-  var list=document.getElementById("levelList");
+  rows.forEach(function(b){                                 // same icons beside the list rows
+    var slot=b.querySelector(".li-icon");
+    if(slot){ slot.innerHTML=svg(b.dataset.icon); slot.firstChild.style.stroke=BRAND[Number(b.dataset.n)]; }
+  });
 
   var dTier=document.getElementById("dTier"), dNum=document.getElementById("dNum"),
       dName=document.getElementById("dName"), dCopy=document.getElementById("dCopy");
@@ -924,14 +1072,53 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding:clamp(
   });
   renderQ();
 
-  /* ---------- copy email ---------- */
-  var copyBtn=document.getElementById("copyBtn"), copied=document.getElementById("copied");
-  copyBtn.addEventListener("click",function(){
-    var addr="olu@mortgageladder.com";
-    function done(){ copied.classList.add("on"); setTimeout(function(){copied.classList.remove("on");},1800); }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(addr).then(done,function(){ copied.textContent=addr; done(); });
-    } else { copied.textContent=addr; done(); }
+  /* ---------- contact form ---------- */
+  // Set this to the endpoint from your form provider (Formspree, Web3Forms, Netlify...).
+  var FORM_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+
+  var form=document.getElementById("contactForm"), note=document.getElementById("formNote"),
+      submit=document.getElementById("fSubmit");
+  function setErr(el,msg){
+    var slot=form.querySelector('.err[data-for="'+el.id+'"]');
+    if(slot) slot.textContent=msg||"";
+    el.setAttribute("aria-invalid", msg?"true":"false");
+    return !msg;
+  }
+  function validate(){
+    var n=form.elements.name, e=form.elements.email, m=form.elements.message, ok=true;
+    ok = setErr(n, n.value.trim() ? "" : "Please add your name") && ok;
+    ok = setErr(e, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.value.trim()) ? "" : "Please check your email address") && ok;
+    ok = setErr(m, m.value.trim().length > 4 ? "" : "Please add a short message") && ok;
+    return ok;
+  }
+  ["name","email","message"].forEach(function(k){
+    form.elements[k].addEventListener("input", function(){
+      if(this.getAttribute("aria-invalid")==="true") validate();
+    });
+  });
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    note.className="form-note"; note.textContent="";
+    if(!validate()){
+      note.classList.add("bad"); note.textContent="Please fix the highlighted fields.";
+      form.querySelector('[aria-invalid="true"]').focus();
+      return;
+    }
+    if(form.elements._gotcha.value) return;                   // bot
+    if(FORM_ENDPOINT.indexOf("YOUR_FORM_ID") > -1){
+      console.warn("Contact form: set FORM_ENDPOINT in index.html to your form provider's URL.");
+      note.classList.add("bad");
+      note.textContent="The contact form is not connected yet. Please try again shortly.";
+      return;
+    }
+    submit.disabled=true; submit.textContent="Sending...";
+    fetch(FORM_ENDPOINT,{method:"POST",headers:{"Accept":"application/json"},body:new FormData(form)})
+      .then(function(r){ if(!r.ok) throw new Error(r.status);
+        form.reset(); note.classList.add("ok");
+        note.textContent="Thank you, that has been sent. You will get a reply by email."; })
+      .catch(function(){ note.classList.add("bad");
+        note.textContent="Something went wrong sending that. Please try again in a moment."; })
+      .then(function(){ submit.disabled=false; submit.textContent="Send message"; });
   });
 
   /* ---------- which section am I in ---------- */

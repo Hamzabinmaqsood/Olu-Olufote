@@ -5,14 +5,61 @@ Single-page static site. No build step, no dependencies, no third-party requests
 ```
 index.html                 everything: markup, styles, script
 images/olu-hero.jpg        hero portrait (4:5)
-images/olu-portrait.jpg    square portrait, Perspective section
-images/olu-avatar.jpg      round avatar, Contact sign-off
+images/olu-book.jpg        holding The Wealth Pyramid, Framework section (4:5)
+images/olu-portrait.jpg    Perspective section (square)
+images/olu-avatar.jpg      Contact sign-off (square, crops to a circle)
 fonts/                     Fraunces + Hanken Grotesk, self-hosted woff2
+robots.txt                 crawler rules + sitemap pointer
+sitemap.xml                single-page sitemap
 ```
 
-## Local preview
+## BEFORE LAUNCH — connect the contact form
 
-Open `index.html` directly, or for a closer match to production:
+The form does not send anywhere yet. Near the bottom of `index.html`:
+
+```js
+var FORM_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+```
+
+Create a free form at formspree.io (or Web3Forms / Netlify Forms), paste the
+endpoint over that string, and submissions arrive by email. Until it is set,
+the form validates but tells the visitor it is not connected, and logs a warning
+to the console. A honeypot field is already in place for spam.
+
+No email address appears anywhere in the markup, by request.
+
+## BEFORE LAUNCH — set the domain in four places
+
+Search `REPLACE-WITH-YOUR-DOMAIN` and the relative URLs:
+
+1. `robots.txt` — the `Sitemap:` line
+2. `sitemap.xml` — the `<loc>` line
+3. `index.html` `<head>` — `<link rel="canonical">` and `<meta property="og:url">`
+4. `index.html` `<head>` — make `og:image` and `twitter:image` absolute
+   (`https://domain/images/olu-hero.jpg`). LinkedIn and X will not resolve
+   relative image paths when generating a link preview.
+
+Then submit the sitemap in Google Search Console. That is also what gives you
+query data to work with in Keyword Planner later.
+
+## What is already done for SEO
+
+- One `<h1>`, clean `h2`/`h3` outline, ~1,000 words of real indexable copy
+- Title 66 characters, meta description 155 — both inside the usual truncation limits
+- `lang="en-GB"`, `og:locale`, `robots` with `max-image-preview:large`
+- JSON-LD `@graph`: WebSite, ProfilePage, Person, Organization (with the FCA
+  firm reference) and Book. Validate at search.google.com/test/rich-results
+  after the domain is live
+- `rel="me"` on the social links, which ties the profiles to the person entity
+- Descriptive alt text on every image; no empty links
+- The nine levels are real markup, not JavaScript, so they are crawlable
+- Self-hosted fonts, no third-party requests, lazy-loaded below-fold images and
+  explicit width/height — all of which help Core Web Vitals
+
+What is NOT done, deliberately: no keyword stuffing, no hidden text, no invented
+FAQ schema. Those cost more than they return.
+
+## Local preview
 
 ```
 python -m http.server 8000
@@ -22,40 +69,48 @@ python -m http.server 8000
 
 Settings → Pages → Deploy from a branch → `main` → `/ (root)`.
 
-## Before the domain goes live
+## The pyramid
 
-In `<head>`, set `<link rel="canonical">` and `<meta property="og:url">` to the real
-URL, and make `og:image` / `twitter:image` absolute (`https://domain/images/olu-hero.jpg`).
-Facebook, LinkedIn and X will not resolve relative image paths when generating a
-link preview.
+Colours and icons follow the printed cover of The Wealth Pyramid. Both live in
+the script:
+
+```js
+var BRAND = {1:"#0B4FAE", ... 9:"#F0A557"};   // base blue up to apex orange
+var ICONS = { target, mind, gem, flow, piggy, chart, shield, bird, tree };
+```
+
+The hex values were sampled from a photograph of the cover and white-balanced,
+so they are very close but not guaranteed identical to the source artwork. If
+the designer can supply the brand hex values or the original SVG, drop them
+into `BRAND` / `ICONS` and everything updates at once — the pyramid, the level
+list icons and the detail panel all read from there.
 
 ## Editing the nine levels
 
 They live in the markup, in `<ul class="levels">` inside the Framework section.
-Each `<button>` carries its own copy:
+Each `<button>` carries its own content:
 
-- `data-tier` — which of the three tiers it belongs to
+- `data-icon` — which icon from the `ICONS` map
+- `data-tier` — which of the three bands it belongs to
 - `data-copy` — the longer description shown in the detail panel
-- `<b>` — the level name
-- `<em>` — the one-line summary in the list
+- `<b>` the level name, `<em>` the one-line summary
 
-The script reads all of this from the DOM at load, so the pyramid, the detail
-panel and the Find Your Level result all update from that one edit. Nothing is
-duplicated in JavaScript.
+The script reads all of this from the DOM at load, so one edit updates the
+pyramid, the list and the Find Your Level result together. Nothing is
+duplicated in JavaScript. Level descriptions currently match wealthpyramid.co.uk.
 
 ## Editing colours
 
 Two blocks at the top of the `<style>`: `:root` for light, `html[data-theme="dark"]`
-for dark. Every colour on the page is a variable. If you change them, re-check
-contrast — the current values all pass WCAG AA.
+for dark. Every site colour is a variable (the pyramid is separate — see above).
+If you change them, re-check contrast; the current values all pass WCAG AA.
 
-## Swapping the photos
+## Swapping photos
 
-Replace the files in `images/` keeping the same names. Hero wants 4:5, the other
-two square. If a transparent-background PNG becomes available, change the
-extension in `index.html` and set `.hero-figure img{background:none;border:0}`.
+Replace the files in `images/` keeping the same names. Hero and book want 4:5,
+the other two square.
 
 ## Quiz questions
 
-`QUESTIONS` in the script. Each entry maps to the level number a "not yet" answer
-should land on; `RESULT` holds the matching response copy.
+`QUESTIONS` in the script. Each entry maps to the level number a "not yet"
+answer should land on; `RESULT` holds the matching response copy.

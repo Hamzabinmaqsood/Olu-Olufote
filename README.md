@@ -11,6 +11,7 @@ images/olu-avatar.jpg      Contact sign-off (square, crops to a circle)
 fonts/                     Fraunces + Hanken Grotesk, self-hosted woff2
 robots.txt                 crawler rules + sitemap pointer
 sitemap.xml                single-page sitemap
+CNAME                      custom domain for GitHub Pages
 ```
 
 ## BEFORE LAUNCH — connect the contact form
@@ -28,19 +29,35 @@ to the console. A honeypot field is already in place for spam.
 
 No email address appears anywhere in the markup, by request.
 
-## BEFORE LAUNCH — set the domain in four places
+## Domain
 
-Search `REPLACE-WITH-YOUR-DOMAIN` and the relative URLs:
+Live domain is **olufote.com**, registered in Olu's GoDaddy account. It is already
+set throughout: canonical, og:url, absolute og:image and twitter:image, JSON-LD
+urls, robots.txt and sitemap.xml.
 
-1. `robots.txt` — the `Sitemap:` line
-2. `sitemap.xml` — the `<loc>` line
-3. `index.html` `<head>` — `<link rel="canonical">` and `<meta property="og:url">`
-4. `index.html` `<head>` — make `og:image` and `twitter:image` absolute
-   (`https://domain/images/olu-hero.jpg`). LinkedIn and X will not resolve
-   relative image paths when generating a link preview.
+DNS at GoDaddy (olufote.com only — leave the wealthpyramid domains alone):
 
-Then submit the sitemap in Google Search Console. That is also what gives you
-query data to work with in Keyword Planner later.
+```
+A     @    185.199.108.153
+A     @    185.199.109.153
+A     @    185.199.110.153
+A     @    185.199.111.153
+AAAA  @    2606:50c0:8000::153
+AAAA  @    2606:50c0:8001::153
+AAAA  @    2606:50c0:8002::153
+AAAA  @    2606:50c0:8003::153
+CNAME www  hamzabinmaqsood.github.io
+```
+
+Repo → Settings → Pages → Custom domain → `olufote.com`. Tick Enforce HTTPS once
+it appears (can take up to 24 hours after DNS resolves).
+
+The `CNAME` file in the repo root holds the domain too. Keep it: this site deploys
+through a GitHub Actions workflow, and that file is what reliably carries the
+custom domain into each deploy.
+
+After DNS propagates, submit the sitemap in Google Search Console. That is also
+what gives you query data to work with in Keyword Planner later.
 
 ## What is already done for SEO
 

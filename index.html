@@ -1075,8 +1075,9 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding:clamp(
   renderQ();
 
   /* ---------- contact form ---------- */
-  // Set this to the endpoint from your form provider (Formspree, Web3Forms, Netlify...).
-  var FORM_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+  // contact.php sits next to this page on the GoDaddy host and sends the mail.
+  // On a host without PHP, point this at Formspree or Web3Forms instead.
+  var FORM_ENDPOINT = "contact.php";
 
   var form=document.getElementById("contactForm"), note=document.getElementById("formNote"),
       submit=document.getElementById("fSubmit");
@@ -1107,17 +1108,28 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding:clamp(
       return;
     }
     if(form.elements._gotcha.value) return;                   // bot
-    if(FORM_ENDPOINT.indexOf("YOUR_FORM_ID") > -1){
-      console.warn("Contact form: set FORM_ENDPOINT in index.html to your form provider's URL.");
-      note.classList.add("bad");
-      note.textContent="The contact form is not connected yet. Please try again shortly.";
-      return;
-    }
     submit.disabled=true; submit.textContent="Sending...";
     fetch(FORM_ENDPOINT,{method:"POST",headers:{"Accept":"application/json"},body:new FormData(form)})
-      .then(function(r){ if(!r.ok) throw new Error(r.status);
-        form.reset(); note.classList.add("ok");
-        note.textContent="Thank you, that has been sent. You will get a reply by email."; })
+      .then(function(r){ return r.json().catch(function(){ return {}; })
+                          .then(function(d){ return {ok:r.ok, status:r.status, data:d}; }); })
+      .then(function(res){
+        if(res.ok){
+          form.reset(); note.classList.add("ok");
+          note.textContent="Thank you, that has been sent. You will get a reply by email.";
+          return;
+        }
+        // the server validates too, so show what it sent back
+        if(res.data && res.data.errors){
+          Object.keys(res.data.errors).forEach(function(k){
+            var el=form.elements[k]; if(el) setErr(el, res.data.errors[k]);
+          });
+          note.classList.add("bad"); note.textContent="Please fix the highlighted fields.";
+          return;
+        }
+        note.classList.add("bad");
+        note.textContent=(res.data && res.data.error) ||
+          "Something went wrong sending that. Please try again in a moment.";
+      })
       .catch(function(){ note.classList.add("bad");
         note.textContent="Something went wrong sending that. Please try again in a moment."; })
       .then(function(){ submit.disabled=false; submit.textContent="Send message"; });

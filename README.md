@@ -14,20 +14,40 @@ sitemap.xml                single-page sitemap
 CNAME                      custom domain for GitHub Pages
 ```
 
-## BEFORE LAUNCH — connect the contact form
+## Hosting: GoDaddy
 
-The form does not send anywhere yet. Near the bottom of `index.html`:
+Deploy the contents of this folder to the document root that serves olufote.com.
+It is a static site plus one PHP file, so nothing needs installing.
 
-```js
-var FORM_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+Upload everything EXCEPT:
+
+```
+README.md            notes, not for the server
+.github/             CI config
+CNAME                GitHub Pages only
+sitemap.xml          upload this one — just don't forget it
 ```
 
-Create a free form at formspree.io (or Web3Forms / Netlify Forms), paste the
-endpoint over that string, and submissions arrive by email. Until it is set,
-the form validates but tells the visitor it is not connected, and logs a warning
-to the console. A honeypot field is already in place for spam.
+### The contact form
 
-No email address appears anywhere in the markup, by request.
+`contact.php` handles it. Open it and confirm the two values at the top:
+
+- `$TO` — where enquiries land
+- `$FROM` — must be an address **on olufote.com** (create it in GoDaddy email
+  first). Mail sent "from" a domain the server does not own is usually binned
+  as spoofed, and that is the single most common reason these forms appear to
+  work but nothing arrives.
+
+It validates server-side as well as in the browser, blocks header injection,
+has a honeypot, and throttles to 5 messages per IP per hour.
+
+**Test it properly after deploying:** submit a real message and confirm it
+arrives, including in the spam folder. If delivery is unreliable, switch from
+PHP `mail()` to authenticated SMTP using the mailbox GoDaddy provides — that
+fixes deliverability in almost every case.
+
+If the site ever moves to a host without PHP, change `FORM_ENDPOINT` near the
+bottom of `index.html` to a Formspree or Web3Forms URL and delete `contact.php`.
 
 ## Domain
 

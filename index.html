@@ -1075,9 +1075,11 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding:clamp(
   renderQ();
 
   /* ---------- contact form ---------- */
-  // contact.php sits next to this page on the GoDaddy host and sends the mail.
-  // On a host without PHP, point this at Formspree or Web3Forms instead.
+  // contact.php sends the mail on PHP hosting (GoDaddy).
+  // FORM_FALLBACK is used automatically when PHP is not available, e.g. GitHub
+  // Pages. Leave both set and the same build works on either host.
   var FORM_ENDPOINT = "contact.php";
+  var FORM_FALLBACK = "https://formspree.io/f/YOUR_FORM_ID";
 
   var form=document.getElementById("contactForm"), note=document.getElementById("formNote"),
       submit=document.getElementById("fSubmit");
@@ -1109,9 +1111,22 @@ footer{background:var(--paper-2);border-top:1px solid var(--line);padding:clamp(
     }
     if(form.elements._gotcha.value) return;                   // bot
     submit.disabled=true; submit.textContent="Sending...";
-    fetch(FORM_ENDPOINT,{method:"POST",headers:{"Accept":"application/json"},body:new FormData(form)})
-      .then(function(r){ return r.json().catch(function(){ return {}; })
-                          .then(function(d){ return {ok:r.ok, status:r.status, data:d}; }); })
+
+    function post(url){
+      return fetch(url,{method:"POST",headers:{"Accept":"application/json"},body:new FormData(form)})
+        .then(function(r){
+          return r.json().catch(function(){ return {}; })
+                  .then(function(d){ return {ok:r.ok, status:r.status, data:d}; });
+        });
+    }
+    // a static host has no PHP, so contact.php answers 404/405 - fall back then
+    post(FORM_ENDPOINT)
+      .then(function(res){
+        var noPhp = [404,405,501].indexOf(res.status) > -1;
+        if(noPhp && FORM_FALLBACK.indexOf("YOUR_FORM_ID") === -1) return post(FORM_FALLBACK);
+        if(noPhp) console.warn("contact.php unavailable and FORM_FALLBACK is not set.");
+        return res;
+      })
       .then(function(res){
         if(res.ok){
           form.reset(); note.classList.add("ok");
